@@ -58,4 +58,34 @@ class TaskController extends Controller
             'message' => 'Tarefa Atualizada com sucesso'
         ]);
     }
+
+    public function destroy(int $id)
+    {
+        $this->taskService->deleteTask($id);
+
+        return response()->json([
+            'status' => 'Ok',
+            'message' => 'Tarefa deletada com sucesso'
+        ]);
+    }
+
+    public function show(int $id)
+    {
+        $task = $this->taskService->getTaskById($id);
+
+        return response()->json([
+            'status' => 'Ok',
+            'data' => $task
+        ]);
+    }
+
+    public function markAsCompleted(int $id)
+    {
+        $this->taskService->setTaskCompleted($id);
+
+        return response()->json([
+            'status' => 'Ok',
+            'message' => 'Tarefa marcada como completa com sucesso'
+        ]);
+    }
 }

@@ -86,4 +86,9 @@ class TaskService
     {
         return $this->task->findAll();
     }
+
+    public function getTaskById(int $id): ?Task
+    {
+        return $this->task->findById($id);
+    }
 }

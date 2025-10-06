@@ -27,7 +27,7 @@ class EloquentTasksRepository implements TaskRepositoryInterface
             [
                 'title' => $task->getTitle(),
                 'description' => $task->getDescription(),
-                'isCompleted' => $task->isCompleted(),
+                'is_completed' => $task->isCompleted(),
             ]
         );
         $task->setId($eloquent->id);
@@ -41,7 +41,7 @@ class EloquentTasksRepository implements TaskRepositoryInterface
         if ($eloquent) {
             $eloquent->title = $task->getTitle();
             $eloquent->description = $task->getDescription();
-            $eloquent->isCompleted = $task->isCompleted();
+            $eloquent->is_completed = $task->isCompleted();
             $eloquent->save();
         }
     }

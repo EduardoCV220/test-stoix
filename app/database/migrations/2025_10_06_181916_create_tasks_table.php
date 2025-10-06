@@ -12,11 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tasks', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');
-            $table->text('description')->nullable();
-            $table->boolean('is_completed')->default(false);
-            $table->timestamps();
+            $table->id(); // equivalente a bigint unsigned auto_increment
+            $table->string('title'); // varchar(255) NOT NULL
+            $table->text('description')->nullable(); // text, pode ser nulo
+            $table->boolean('is_completed')->default(false); // tinyint(1) com default 0
+            $table->timestamps(); // created_at e updated_at
         });
     }
 

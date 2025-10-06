@@ -19,8 +19,8 @@ services:
       DB_PASSWORD: laravel_project_db_pass
     working_dir: /var/www
     volumes:
-       - ./app:/var/www
-       - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
+      - ./app:/var/www
+      - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
     networks:
       - laravel_project_network
 
@@ -60,9 +60,25 @@ services:
     networks:
       - laravel_project_network
 
+  #Next.js Service
+  laravel_project_frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    container_name: laravel_project_frontend
+    ports:
+      - "3000:3000"
+    working_dir: /app
+    volumes:
+      - ./front:/app
+    environment:
+      - NODE_ENV=development
+    networks:
+      - laravel_project_network
+    command: npm run dev
   #Cron Service
 
-#Docker Networks
+  #Docker Networks
 networks:
   laravel_project_network:
     driver: bridge

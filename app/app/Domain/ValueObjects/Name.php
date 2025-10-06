@@ -2,9 +2,9 @@
 
 namespace App\Domain\ValueObjects;
 
-use Exception;
+use App\Domain\Exceptions\InvalidNameException;
 
-class Nome
+class Name
 {
     private string $value;
 
@@ -13,7 +13,7 @@ class Nome
         $value = trim($value);
 
         if (!$this->isValid($value)) {
-            throw new Exception("Nome inválido");
+            throw new InvalidNameException();
         }
 
         $this->value = $value;
