@@ -12,7 +12,7 @@ Route::post('/create-task', [\App\Http\Controllers\TaskController::class, 'store
 Route::put('/update-task/{id}', [\App\Http\Controllers\TaskController::class, 'update']);
 Route::delete('/delete-task/{id}', [\App\Http\Controllers\TaskController::class, 'destroy']);
 Route::get('/task/{id}', [\App\Http\Controllers\TaskController::class, 'show']);
-Route::put('/task/{id}/complete', [\App\Http\Controllers\TaskController::class, 'markAsCompleted']);
+Route::patch('/task/{id}/complete', [\App\Http\Controllers\TaskController::class, 'markAsCompleted']);
 
 
 Route::get('/csrf-token', function () {

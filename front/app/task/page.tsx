@@ -45,7 +45,7 @@ export default function TasksPage() {
     const handleComplete = async (id: number) => {
         setActionLoading(id);
         try {
-            await api.patch(`/tasks/${id}/complete`);
+            await api.patch(`/task/${id}/complete`);
             await fetchTasks();
         } finally {
             setActionLoading(null);
