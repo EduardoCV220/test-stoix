@@ -16,6 +16,7 @@ class TaskService
 
     public function createTask(string $title, ?string $description, bool $isCompleted): Task
     {
+
         try {
             $task = Task::create(
                 id: null,

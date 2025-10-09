@@ -20,17 +20,26 @@ class TaskController extends Controller
 
         return response()->json([
             'status' => 'Ok',
-            'data' => $tasks
+            'data' => array_map(fn($tasks) => [
+                'id' => $tasks->getId(),
+                'title' => $tasks->getTitle(),
+                'description' => $tasks->getDescription(),
+                'isCompleted' => $tasks->isCompleted()
+            ], $tasks)
+
         ]);
     }
 
     public function store(Request $request)
     {
+
+
         $task = $this->taskService->createTask(
             title: $request['title'],
             description: $request['description'] ?? null,
             isCompleted: $request['isCompleted'] ?? false
         );
+
 
         return response()->json([
             'status' => 'Ok',
@@ -73,9 +82,21 @@ class TaskController extends Controller
     {
         $task = $this->taskService->getTaskById($id);
 
+        if (!$task) {
+            return response()->json([
+                'status' => 'Error',
+                'message' => 'Tarefa não encontrada'
+            ], 404);
+        }
+
         return response()->json([
             'status' => 'Ok',
-            'data' => $task
+            'data' => [
+                'id' => $task->getId(),
+                'title' => $task->getTitle(),
+                'description' => $task->getDescription(),
+                'isCompleted' => $task->isCompleted()
+            ]
         ]);
     }
 

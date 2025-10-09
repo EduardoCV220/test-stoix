@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\HandleCors;
 
 use Illuminate\Support\Facades\Route;
 
@@ -12,17 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
         using: function () {
 
-            Route::middleware('api')
+            Route::middleware('web')
                 ->prefix('')
                 ->group(base_path('routes/api.php'));
-            Route::middleware('web')
-                ->prefix('web')
-                ->group(base_path('routes/web.php'));
         },
     )
 
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->append(HandleCors::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

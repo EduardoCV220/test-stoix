@@ -23,6 +23,7 @@ class EloquentTasksRepository implements TaskRepositoryInterface
 
     public function save(Task $task): void
     {
+
         $eloquent = EloquentTasksModel::create(
             [
                 'title' => $task->getTitle(),
@@ -30,6 +31,8 @@ class EloquentTasksRepository implements TaskRepositoryInterface
                 'is_completed' => $task->isCompleted(),
             ]
         );
+
+
         $task->setId($eloquent->id);
     }
 
@@ -59,7 +62,7 @@ class EloquentTasksRepository implements TaskRepositoryInterface
             id: $model->id,
             title: $model->title,
             description: $model->description,
-            isCompleted: $model->isCompleted
+            isCompleted: $model->is_completed
         );
     }
 }

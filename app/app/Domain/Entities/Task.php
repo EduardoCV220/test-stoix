@@ -47,7 +47,7 @@ class Task
 
     public function isCompleted(): bool
     {
-        return $this->isCompleted();
+        return $this->isCompleted;
     }
 
     public function markAsCompleted(): void
