@@ -3,10 +3,10 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use \App\Domain\Repositories\UserRepositoryInterface;
-use \App\Infraestructure\Repositories\EloquentUserRepository;
-use \App\Infraestructure\Repositories\EloquentTasksRepository;
-use \App\Domain\Repositories\TaskRepositoryInterface;
+use App\Domain\Repositories\UserRepositoryInterface;
+use App\Infraestructure\Repositories\EloquentUserRepository;
+use App\Infraestructure\Repositories\EloquentTasksRepository;
+use App\Domain\Repositories\TaskRepositoryInterface;
 
 class AppServiceProvider extends ServiceProvider
 {

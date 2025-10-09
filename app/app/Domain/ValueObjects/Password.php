@@ -13,7 +13,7 @@ class Password
 
 
         if (!$is_hashed) {
-            if (!$this->is_valid($value)) {
+            if (!$this->isValid($value)) {
                 throw new InvalidPasswordException();
             }
 
@@ -28,7 +28,7 @@ class Password
         return $this->value;
     }
 
-    private function is_valid($value): bool
+    private function isValid($value): bool
     {
         return preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/', $value);
     }

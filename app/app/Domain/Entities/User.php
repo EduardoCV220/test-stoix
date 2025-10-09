@@ -8,15 +8,19 @@ use App\Domain\ValueObjects\Name;
 
 class User
 {
-
     private ?int $id;
     private Name $name;
     private Email $email;
     private ?Password $password;
     private ?string $hashedPassword;
 
-    private function __construct(Name $name, Email $email, ?Password $password = null, ?string $hashedPassword = null, ?int $id = null)
-    {
+    private function __construct(
+        Name $name,
+        Email $email,
+        ?Password $password = null,
+        ?string $hashedPassword = null,
+        ?int $id = null
+    ) {
         $this->id = $id;
         $this->name = $name;
         $this->email = $email;
@@ -24,9 +28,14 @@ class User
         $this->hashedPassword = $hashedPassword;
     }
 
-    public static function create(Name $name, Email $email, ?Password $password = null, ?string $hashedPassword = null,  ?int $id = null): self
-    {
-        return new self($name, $email, $password, $hashedPassword,  $id);
+    public static function create(
+        Name $name,
+        Email $email,
+        ?Password $password = null,
+        ?string $hashedPassword = null,
+        ?int $id = null
+    ): self {
+        return new self($name, $email, $password, $hashedPassword, $id);
     }
 
     public function setId(int $id): void

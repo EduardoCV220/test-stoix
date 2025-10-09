@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Infraestructure\Repositories;
 
 use App\Domain\Repositories\UserRepositoryInterface;

@@ -7,7 +7,6 @@ use App\Domain\ValueObjects\Email;
 use Exception;
 use Illuminate\Support\Facades\Hash;
 
-
 class AuthService
 {
     private UserRepositoryInterface $userRepository;
