@@ -11,6 +11,7 @@ class AuthController extends Controller
 {
     private AuthService $authService;
 
+
     public function __construct(AuthService $authService)
     {
         $this->authService = $authService;
@@ -18,6 +19,11 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
         try {
             $user = $this->authService->login(
                 $request->input('email'),
@@ -25,6 +31,7 @@ class AuthController extends Controller
             );
 
             Auth::loginUsingId($user->id());
+
             $request->session()->regenerate();
 
             return response()->json([
